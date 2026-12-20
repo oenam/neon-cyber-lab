@@ -1,0 +1,337 @@
+
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="ONEAM FREEFR ID : partage et apprentissage du code informatique et de la cybersécurité.">
+  <title>ONEAM FREEFR ID — Code & Security</title>
+
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: Arial, sans-serif;
+      background: #070d18;
+      color: #f3f7ff;
+      line-height: 1.6;
+    }
+
+    header {
+      background: #0c1729;
+      border-bottom: 1px solid #1b3558;
+      padding: 18px 7%;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 15px;
+    }
+
+    .logo {
+      color: #38aaff;
+      font-size: 21px;
+      font-weight: bold;
+    }
+
+    nav {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 18px;
+    }
+
+    nav a {
+      color: #dce8f8;
+      text-decoration: none;
+      font-size: 14px;
+    }
+
+    nav a:hover {
+      color: #38aaff;
+    }
+
+    .hero {
+      text-align: center;
+      padding: 90px 20px;
+      background: radial-gradient(ellipse at top, #123968, #070d18 70%);
+    }
+
+    .tag {
+      display: inline-block;
+      color: #58b8ff;
+      border: 1px solid #2675b9;
+      border-radius: 30px;
+      padding: 6px 15px;
+      margin-bottom: 20px;
+      font-size: 13px;
+    }
+
+    h1 {
+      font-size: clamp(35px, 6vw, 58px);
+      line-height: 1.15;
+      margin-bottom: 20px;
+    }
+
+    h1 span, h2 {
+      color: #38aaff;
+    }
+
+    .hero p {
+      max-width: 650px;
+      margin: auto;
+      color: #bdcbe0;
+      font-size: 17px;
+    }
+
+    .button {
+      display: inline-block;
+      margin-top: 28px;
+      padding: 13px 23px;
+      background: #1687e8;
+      color: white;
+      text-decoration: none;
+      border-radius: 7px;
+      font-weight: bold;
+    }
+
+    main section {
+      padding: 65px 8%;
+    }
+
+    h2 {
+      text-align: center;
+      font-size: 29px;
+      margin-bottom: 15px;
+    }
+
+    .intro {
+      color: #aebed3;
+      text-align: center;
+      max-width: 700px;
+      margin: 0 auto 30px;
+    }
+
+    .cards {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      gap: 18px;
+    }
+
+    .card {
+      background: #101e33;
+      border: 1px solid #203d62;
+      border-radius: 12px;
+      padding: 25px;
+    }
+
+    .card h3 {
+      color: #54b7ff;
+      margin-bottom: 10px;
+    }
+
+    .card p {
+      color: #b7c7dc;
+    }
+
+    .panel {
+      max-width: 850px;
+      margin: auto;
+      background: #101e33;
+      border: 1px solid #24466e;
+      border-radius: 12px;
+      padding: 25px;
+    }
+
+    label {
+      display: block;
+      margin: 15px 0 7px;
+      color: #dce8f8;
+    }
+
+    input, select, textarea {
+      width: 100%;
+      padding: 12px;
+      background: #071323;
+      color: white;
+      border: 1px solid #315477;
+      border-radius: 7px;
+      font: inherit;
+    }
+
+    textarea {
+      min-height: 190px;
+      resize: vertical;
+      font-family: monospace;
+    }
+
+    button {
+      border: 0;
+      cursor: pointer;
+      font-size: 15px;
+    }
+
+    .notice {
+      color: #f5d58b;
+      background: #302713;
+      border: 1px solid #80632c;
+      border-radius: 8px;
+      padding: 13px;
+      margin-top: 18px;
+      font-size: 13px;
+    }
+
+    footer {
+      text-align: center;
+      padding: 28px 15px;
+      background: #0c1729;
+      border-top: 1px solid #1b3558;
+      color: #91a5bf;
+    }
+
+    @media (max-width: 600px) {
+      header {
+        justify-content: center;
+      }
+      nav {
+        justify-content: center;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+<header>
+  <div class="logo">ONEAM FREEFR ID</div>
+  <nav>
+    <a href="#accueil">Accueil</a>
+    <a href="#univers">Nos domaines</a>
+    <a href="#depot">Déposer un code</a>
+    <a href="#communaute">Communauté</a>
+  </nav>
+</header>
+
+<main>
+
+  <section class="hero" id="accueil">
+    <div class="tag">TECHNOLOGIE • CODE • CYBERSÉCURITÉ</div>
+    <h1>Le savoir numérique<br><span>accessible à tous.</span></h1>
+    <p>
+      Apprends à programmer, partage tes créations
+      et découvre les bonnes pratiques de cybersécurité
+      avec ONEAM FREEFR ID.
+    </p>
+    <a class="button" href="#depot">Découvrir le dépôt de code</a>
+  </section>
+
+  <section id="univers">
+    <h2>Notre univers</h2>
+    <p class="intro">
+      Un espace pour apprendre, créer et progresser ensemble.
+    </p>
+
+    <div class="cards">
+      <article class="card">
+        <h3>⌨ Programmation</h3>
+        <p>Découvre HTML, CSS, JavaScript, Python et d'autres langages.</p>
+      </article>
+
+      <article class="card">
+        <h3>🛡 Cybersécurité</h3>
+        <p>Comprends les vulnérabilités et apprends à mieux protéger tes projets.</p>
+      </article>
+
+      <article class="card">
+        <h3>🔍 Analyse de code</h3>
+        <p>Partage du code pour demander une analyse et des conseils.</p>
+      </article>
+
+      <article class="card">
+        <h3>🌐 Communauté</h3>
+        <p>Découvre les projets publiés et partage tes connaissances.</p>
+      </article>
+    </div>
+  </section>
+
+  <section id="depot">
+    <h2>Déposer un code</h2>
+    <p class="intro">
+      Prépare une soumission pour demander une vérification
+      ou proposer un partage à la communauté.
+    </p>
+
+    <div class="panel">
+      <form id="codeForm">
+
+        <label for="pseudo">Ton pseudonyme</label>
+        <input id="pseudo" type="text" maxlength="40"
+          placeholder="Exemple : CodeMaster" required>
+
+        <label for="language">Langage informatique</label>
+        <select id="language" required>
+          <option value="">Choisir un langage</option>
+          <option>HTML</option>
+          <option>CSS</option>
+          <option>JavaScript</option>
+          <option>Python</option>
+          <option>PHP</option>
+          <option>Java</option>
+          <option>C / C++</option>
+          <option>Autre</option>
+        </select>
+
+        <label for="description">Description du projet</label>
+        <input id="description" type="text" maxlength="150"
+          placeholder="À quoi sert ton code ?" required>
+
+        <label for="source">Ton code informatique</label>
+        <textarea id="source" maxlength="20000"
+          placeholder="Colle ton code ici..." required></textarea>
+
+        <p class="notice">
+          Prototype : ce formulaire n'envoie ni n'enregistre encore
+          les soumissions. La connexion à une base de données
+          sécurisée sera ajoutée avant son ouverture au public.
+          Ne colle aucun mot de passe, jeton ou clé API.
+        </p>
+
+        <button class="button" type="submit" disabled>
+          Dépôt bientôt disponible
+        </button>
+      </form>
+    </div>
+  </section>
+
+  <section id="communaute">
+    <h2>Bibliothèque communautaire</h2>
+    <p class="intro">
+      Les codes approuvés pourront être consultés ici.
+      Chaque publication sera soumise à une modération.
+    </p>
+
+    <div class="cards">
+      <article class="card">
+        <h3>📁 Projets partagés</h3>
+        <p>Les projets validés apparaîtront dans cette bibliothèque.</p>
+      </article>
+
+      <article class="card">
+        <h3>🔐 Vérifications</h3>
+        <p>Les demandes d'analyse seront traitées dans un espace protégé.</p>
+      </article>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  <p>© 2026 ONEAM FREEFR ID — Projet numérique indépendant.</p>
+  <p>Apprendre • Créer • Protéger</p>
+</footer>
+
+</body>
+</html>
