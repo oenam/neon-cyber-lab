@@ -332,6 +332,16 @@
   <p>© 2026 ONEAM FREEFR ID — Projet numérique indépendant.</p>
   <p>Apprendre • Créer • Protéger</p>
 </footer>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 
+<script>
+  const ONEAM_SUPABASE_URL = 'https://rknxjavpzgsxquhydtbh.supabase.co';
+  const ONEAM_SUPABASE_KEY = sb_publishable_tr6uXAMd015eMuCRLgIL2g_lQS2twov
+
+  window.oneamSupabase = window.supabase.createClient(
+    ONEAM_SUPABASE_URL,
+    ONEAM_SUPABASE_KEY
+  );
+</script>
 </body>
 </html>
