@@ -592,6 +592,18 @@ loginButton.addEventListener('click', async () => {
 
   updateMemberButtons(data.session);
   showMemberMessage('Connexion réussie ! Bienvenue sur ONEAM.');
+  const { data: profile, error: profileError } = await supabaseClient
+  .from('profiles')
+  .select('username')
+  .eq('id', data.user.id)
+  .single();
+
+if (profileError) {
+  showMemberMessage('Connexion réussie, mais pseudonyme introuvable.');
+  return;
+}
+
+showMemberMessage(`Bienvenue sur ONEAM, ${profile.username} !`);
 });
 logoutButton.addEventListener('click', async () => {
   const { error } = await supabaseClient.auth.signOut();
