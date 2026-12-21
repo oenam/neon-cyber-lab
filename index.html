@@ -357,5 +357,248 @@
     }
   });  
 </script>
+
+<style>
+  .oneam-member {
+    max-width: 480px;
+    margin: 65px auto;
+    padding: 35px;
+    background: linear-gradient(145deg, #101b32, #070c18);
+    border: 1px solid #1e3e68;
+    border-radius: 22px;
+    color: #fff;
+    font-family: Arial, sans-serif;
+    box-shadow: 0 0 35px rgba(0, 115, 255, .12);
+  }
+
+  .oneam-member .member-tag {
+    color: #42a5ff;
+    font-size: 11px;
+    letter-spacing: 3px;
+    font-weight: bold;
+  }
+
+  .oneam-member h2 {
+    font-size: 28px;
+    margin: 15px 0 8px;
+  }
+
+  .oneam-member .member-description {
+    color: #9aabc5;
+    font-size: 14px;
+    line-height: 1.6;
+    margin-bottom: 28px;
+  }
+
+  .oneam-member label {
+    display: block;
+    margin: 17px 0 8px;
+    color: #c9dcf5;
+    font-size: 12px;
+    font-weight: bold;
+  }
+
+  .oneam-member input {
+    width: 100%;
+    box-sizing: border-box;
+    padding: 15px;
+    border-radius: 10px;
+    border: 1px solid #29466b;
+    background: #0a1426;
+    color: white;
+    outline: none;
+  }
+
+  .oneam-member input:focus {
+    border-color: #1685ff;
+    box-shadow: 0 0 10px #1685ff44;
+  }
+
+  .oneam-member button {
+    width: 100%;
+    padding: 15px;
+    margin-top: 15px;
+    border-radius: 10px;
+    border: 0;
+    cursor: pointer;
+    font-weight: bold;
+    font-size: 14px;
+  }
+
+  .oneam-member .member-primary {
+    background: linear-gradient(90deg, #0875f5, #20a5ff);
+    color: white;
+  }
+
+  .oneam-member .member-secondary {
+    background: #152640;
+    color: white;
+    border: 1px solid #29466b;
+  }
+
+  .oneam-member .member-status {
+    color: #8dbfff;
+    text-align: center;
+    font-size: 13px;
+    margin-top: 18px;
+  }
+
+  .oneam-member .member-footer {
+    text-align: center;
+    color: #60738e;
+    font-size: 10px;
+    letter-spacing: 2px;
+    margin-top: 28px;
+  }
+</style>
+
+<section class="oneam-member" id="espace-membre">
+  <div class="member-tag">ONEAM FREEFR ID / MEMBER ACCESS</div>
+
+  <h2>Bienvenue parmi nous.</h2>
+
+  <p class="member-description">
+    Connecte-toi à ton espace personnel
+    ou rejoins notre communauté numérique.
+  </p>
+
+  <label for="member-email">ADRESSE E-MAIL</label>
+  <input
+    type="email"
+    id="member-email"
+    placeholder="nom@exemple.fr"
+    autocomplete="email"
+  >
+
+  <label for="member-password">MOT DE PASSE</label>
+  <input
+    type="password"
+    id="member-password"
+    placeholder="Ton mot de passe"
+    autocomplete="current-password"
+  >
+
+  <button type="button" class="member-primary" id="member-login">
+    Se connecter →
+  </button>
+
+  <button type="button" class="member-secondary" id="member-signup">
+    Créer un compte
+  </button>
+
+  <button type="button" class="member-secondary"
+    id="member-logout" hidden>
+    Se déconnecter
+  </button>
+
+  <p class="member-status" id="member-message" aria-live="polite"></p>
+
+  <div class="member-footer">
+    ONEAM FREEFR ID · DIGITAL COMMUNITY
+  </div>
+</section>
+<script>
+const supabaseClient = window.oneamSupabase;
+
+const memberEmail = document.getElementById('member-email');
+const memberPassword = document.getElementById('member-password');
+const memberMessage = document.getElementById('member-message');
+
+const loginButton = document.getElementById('member-login');
+const signupButton = document.getElementById('member-signup');
+const logoutButton = document.getElementById('member-logout');
+function showMemberMessage(message) {
+  memberMessage.textContent = message;
+}
+
+function updateMemberButtons(session) {
+  const connected = !!session;
+
+  loginButton.hidden = connected;
+  signupButton.hidden = connected;
+  logoutButton.hidden = !connected;
+}
+  signupButton.addEventListener('click', async () => {
+  const email = memberEmail.value.trim();
+  const password = memberPassword.value;
+
+  if (!email || !password) {
+    showMemberMessage('Remplis ton e-mail et ton mot de passe.');
+    return;
+  }
+
+  if (password.length < 6) {
+    showMemberMessage('Ton mot de passe doit contenir au moins 6 caractères.');
+    return;
+  }
+
+  showMemberMessage('Création de ton compte...');
+
+  const { data, error } = await supabaseClient.auth.signUp({
+    email: email,
+    password: password
+  });
+
+  if (error) {
+    showMemberMessage(error.message);
+    return;
+  }
+
+  if (data.session) {
+    updateMemberButtons(data.session);
+    showMemberMessage('Compte créé et connexion réussie !');
+  } else {
+    showMemberMessage('Inscription réussie ! Vérifie tes e-mails pour confirmer ton compte.');
+  }
+});
+loginButton.addEventListener('click', async () => {
+  const email = memberEmail.value.trim();
+  const password = memberPassword.value;
+
+  if (!email || !password) {
+    showMemberMessage('Remplis ton e-mail et ton mot de passe.');
+    return;
+  }
+
+  showMemberMessage('Connexion en cours...');
+
+  const { data, error } =
+    await supabaseClient.auth.signInWithPassword({
+      email: email,
+      password: password
+    });
+
+  if (error) {
+    showMemberMessage(error.message);
+    return;
+  }
+
+  updateMemberButtons(data.session);
+  showMemberMessage('Connexion réussie ! Bienvenue sur ONEAM.');
+});
+logoutButton.addEventListener('click', async () => {
+  const { error } = await supabaseClient.auth.signOut();
+
+  if (error) {
+    showMemberMessage(error.message);
+    return;
+  }
+
+  updateMemberButtons(null);
+  showMemberMessage('Tu es bien déconnecté.');
+});
+supabaseClient.auth.onAuthStateChange((event, session) => {
+  updateMemberButtons(session);
+});
+
+supabaseClient.auth.getSession().then(({ data, error }) => {
+  if (error) {
+    showMemberMessage(error.message);
+    return;
+  }
+
+  updateMemberButtons(data.session);
+});
+</script>
 </body>
 </html>
