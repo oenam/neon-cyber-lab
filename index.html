@@ -469,7 +469,13 @@
     placeholder="nom@exemple.fr"
     autocomplete="email"
   >
-
+<label for="member-username">PSEUDONYME ONEAM</label>
+<input
+  type="text"
+  id="member-username"
+  placeholder="Ton pseudo de joueur"
+  autocomplete="nickname"
+>
   <label for="member-password">MOT DE PASSE</label>
   <input
     type="password"
@@ -501,6 +507,7 @@
 const supabaseClient = window.oneamSupabase;
 
 const memberEmail = document.getElementById('member-email');
+const memberUsername = document.getElementById('member-username');
 const memberPassword = document.getElementById('member-password');
 const memberMessage = document.getElementById('member-message');
 
@@ -521,6 +528,11 @@ function updateMemberButtons(session) {
   signupButton.addEventListener('click', async () => {
   const email = memberEmail.value.trim();
   const password = memberPassword.value;
+  const username = memberUsername.value.trim();
+    if (!username) {
+  showMemberMessage('Choisis un pseudonyme ONEAM.');
+  return;
+}
 
   if (!email || !password) {
     showMemberMessage('Remplis ton e-mail et ton mot de passe.');
@@ -535,9 +547,14 @@ function updateMemberButtons(session) {
   showMemberMessage('Création de ton compte...');
 
   const { data, error } = await supabaseClient.auth.signUp({
-    email: email,
-    password: password
-  });
+  email: email,
+  password: password,
+  options: {
+    data: {
+      username: username
+    }
+  }
+});
 
   if (error) {
     showMemberMessage(error.message);
