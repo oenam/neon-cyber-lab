@@ -344,7 +344,18 @@
   );
   
   console.log("ONEAM FREEFR ID : connexion Supabase initialisée !");
-  
+
+  window.oneamSupabase
+  .from('code_submissions')
+  .select('id')
+  .limit(1)
+  .then(({ data, error }) => {
+    if (error) {
+      console.error("ONEAM : erreur Supabase", error);
+    } else {
+      console.log("ONEAM : connexion à la base de données réussie !");
+    }
+  });  
 </script>
 </body>
 </html>
