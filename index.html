@@ -503,6 +503,12 @@
     ONEAM FREEFR ID · DIGITAL COMMUNITY
   </div>
 </section>
+  <section class="oneam-member" id="profil-joueur" hidden>
+  <div class="member-tag">ONEAM FREEFR ID / PLAYER PROFILE</div>
+  <h2>Mon profil joueur</h2>
+  <p>Bienvenue, <strong id="profile-username">Joueur</strong> !</p>
+  <p>Membre ONEAM depuis le <span id="profile-created">—</span></p>
+</section>
 <script>
 const supabaseClient = window.oneamSupabase;
 
@@ -510,6 +516,9 @@ const memberEmail = document.getElementById('member-email');
 const memberUsername = document.getElementById('member-username');
 const memberPassword = document.getElementById('member-password');
 const memberMessage = document.getElementById('member-message');
+const profileSection = document.getElementById('profil-joueur');
+const profileUsername = document.getElementById('profile-username');
+const profileCreated = document.getElementById('profile-created');
 
 const loginButton = document.getElementById('member-login');
 const signupButton = document.getElementById('member-signup');
@@ -524,6 +533,8 @@ function updateMemberButtons(session) {
   loginButton.hidden = connected;
   signupButton.hidden = connected;
   logoutButton.hidden = !connected;
+
+  profileSection.hidden = !connected;
 }
   signupButton.addEventListener('click', async () => {
   const email = memberEmail.value.trim();
@@ -592,18 +603,27 @@ loginButton.addEventListener('click', async () => {
 
   updateMemberButtons(data.session);
   showMemberMessage('Connexion réussie ! Bienvenue sur ONEAM.');
-  const { data: profile, error: profileError } = await supabaseClient
+const { data: profile, error: profileError } = await supabaseClient
   .from('profiles')
-  .select('username')
+  .select('username, created_at')
   .eq('id', data.user.id)
   .single();
 
+if (profileError) {
+  showMemberMessage('Profil introuvable.');
+  return;
+}
+
+profileUsername.textContent = profile.username;
+profileCreated.textContent = new Date(profile.created_at).toLocaleDateString('fr-FR');
+
+profileSection.hidden = false;
 if (profileError) {
   showMemberMessage('Connexion réussie, mais pseudonyme introuvable.');
   return;
 }
 
-showMemberMessage(`Bienvenue sur ONEAM, ${profile.username} !`);
+showMemberMessage(`Bienvenue sur ONEAM, ${profile.username || 'Pseudo non trouvé'} !`);
 });
 logoutButton.addEventListener('click', async () => {
   const { error } = await supabaseClient.auth.signOut();
