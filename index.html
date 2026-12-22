@@ -312,14 +312,31 @@ footer {
     transition: none !important;
   }
 }
+.logo-crown {
+  color: #ffd76a;
+  font-size: 32px;
+  margin-right: 7px;
+  text-shadow: 0 0 12px #ffbd38;
+}
 
+.logo small {
+  display: block;
+  color: #d5e8ff;
+  font-size: 10px;
+  letter-spacing: 4px;
+  margin-left: 39px;
+  margin-top: -5px;
+}
   </style>
 </head>
 
 <body>
 
 <header>
-  <div class="logo">ONEAM FREEFR ID</div>
+  <div class="logo">
+  <span class="logo-crown">♛</span>
+  ONEAM <small>FREEFR ID</small>
+</div>
   <nav>
   <a href="#accueil">Accueil</a>
   <a href="#communaute">Communauté</a>
@@ -342,83 +359,294 @@ footer {
     <a class="button" href="#depot">Découvrir le dépôt de code</a>
   </section>
 
-  <section id="univers">
-    <h2>Notre univers</h2>
-    <p class="intro">
-      Un espace pour apprendre, créer et progresser ensemble.
-    </p>
+  
+<section id="univers">
+  <div class="tag">THE ONEAM EXPERIENCE</div>
+  <h2>Bien plus qu'un jeu. Une communauté.</h2>
+  <p class="intro">
+    Chaque joueur possède son identité, son expérience
+    et sa place dans l'univers ONEAM.
+  </p>
 
-    <div class="cards">
-      <article class="card">
-        <h3>⌨ Programmation</h3>
-        <p>Découvre HTML, CSS, JavaScript, Python et d'autres langages.</p>
-      </article>
+  <div class="cards">
+    <article class="card">
+      <h3>👑 Identité ONEAM</h3>
+      <p>Construis ton identité de joueur et fais-toi connaître au sein de la communauté.</p>
+    </article>
 
-      <article class="card">
-        <h3>🛡 Cybersécurité</h3>
-        <p>Comprends les vulnérabilités et apprends à mieux protéger tes projets.</p>
-      </article>
+    <article class="card">
+      <h3>🎮 Espace joueurs</h3>
+      <p>Rencontre des joueurs de tous les serveurs et partage ton expérience Free Fire.</p>
+    </article>
 
-      <article class="card">
-        <h3>🔍 Analyse de code</h3>
-        <p>Partage du code pour demander une analyse et des conseils.</p>
-      </article>
+    <article class="card">
+      <h3>🎯 Sensibilités</h3>
+      <p>Découvre, partage et compare les configurations de sensibilité des autres joueurs.</p>
+    </article>
 
-      <article class="card">
-        <h3>🌐 Communauté</h3>
-        <p>Découvre les projets publiés et partage tes connaissances.</p>
-      </article>
-    </div>
-  </section>
+    <article class="card">
+      <h3>🌍 Communauté mondiale</h3>
+      <p>Une seule communauté, plusieurs serveurs, des joueurs réunis par la même passion.</p>
+    </article>
+  </div>
+</section>
 
-  <section id="depot">
-    <h2>Déposer un code</h2>
-    <p class="intro">
-      Prépare une soumission pour demander une vérification
-      ou proposer un partage à la communauté.
-    </p>
 
-    <div class="panel">
-      <form id="codeForm">
+  
+<style>
+.oneam-config {
+  max-width: 850px;
+  margin: 55px auto;
+}
 
-        <label for="pseudo">Ton pseudonyme</label>
-        <input id="pseudo" type="text" maxlength="40"
-          placeholder="Exemple : CodeMaster" required>
+.oneam-config .config-panel {
+  background: linear-gradient(145deg, #101d34, #070d1a);
+  border: 1px solid #21466f;
+  border-radius: 20px;
+  padding: 25px;
+  box-shadow: 0 0 30px rgba(0, 115, 255, .12);
+}
 
-        <label for="language">Langage informatique</label>
-        <select id="language" required>
-          <option value="">Choisir un langage</option>
-          <option>HTML</option>
-          <option>CSS</option>
-          <option>JavaScript</option>
-          <option>Python</option>
-          <option>PHP</option>
-          <option>Java</option>
-          <option>C / C++</option>
-          <option>Autre</option>
-        </select>
+.oneam-config .config-heading {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin: 30px 0 18px;
+  padding-bottom: 12px;
+  border-bottom: 1px solid #24466b;
+}
 
-        <label for="description">Description du projet</label>
-        <input id="description" type="text" maxlength="150"
-          placeholder="À quoi sert ton code ?" required>
+.oneam-config .config-heading:first-child {
+  margin-top: 5px;
+}
 
-        <label for="source">Ton code informatique</label>
-        <textarea id="source" maxlength="20000"
-          placeholder="Colle ton code ici..." required></textarea>
+.oneam-config .config-heading span {
+  color: #ffd76a;
+  font-weight: bold;
+  font-size: 19px;
+}
 
-        <p class="notice">
-          Prototype : ce formulaire n'envoie ni n'enregistre encore
-          les soumissions. La connexion à une base de données
-          sécurisée sera ajoutée avant son ouverture au public.
-          Ne colle aucun mot de passe, jeton ou clé API.
-        </p>
+.oneam-config .config-heading h3 {
+  color: #62b6ff;
+  font-size: 13px;
+  letter-spacing: 2px;
+  margin: 0;
+}
 
-        <button class="button" type="submit" disabled>
-          Dépôt bientôt disponible
-        </button>
-      </form>
-    </div>
-  </section>
+.oneam-config label {
+  display: block;
+  color: #c6d9f2;
+  font-size: 12px;
+  font-weight: bold;
+  margin: 16px 0 8px;
+}
+
+.oneam-config input,
+.oneam-config select,
+.oneam-config textarea {
+  width: 100%;
+  box-sizing: border-box;
+  padding: 14px;
+  border-radius: 10px;
+  border: 1px solid #29466b;
+  background: #0a1426;
+  color: white;
+  outline: none;
+  font-size: 14px;
+}
+
+.oneam-config input:focus,
+.oneam-config select:focus,
+.oneam-config textarea:focus {
+  border-color: #1685ff;
+  box-shadow: 0 0 12px #1685ff44;
+}
+
+.oneam-config .config-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.oneam-config .optional {
+  color: #8299b6;
+  font-weight: normal;
+}
+
+.oneam-config .notice {
+  color: #91a8c6;
+  font-size: 12px;
+  line-height: 1.6;
+  margin-top: 25px;
+}
+
+.oneam-config .config-publish {
+  width: 100%;
+  margin-top: 15px;
+  padding: 17px;
+  border: 1px solid #318fff;
+  border-radius: 12px;
+  background: linear-gradient(90deg, #0756b5, #168fff);
+  color: white;
+  font-weight: bold;
+  letter-spacing: 1px;
+  opacity: .65;
+  cursor: not-allowed;
+  box-shadow: 0 0 18px #087bff33;
+}
+
+.oneam-config .config-footer {
+  text-align: center;
+  color: #627b9b;
+  font-size: 10px;
+  letter-spacing: 2px;
+  margin-top: 25px;
+}
+
+@media (max-width: 500px) {
+  .oneam-config .config-panel {
+    padding: 17px;
+  }
+}
+</style>
+
+<section id="depot" class="oneam-config">
+  <div class="tag">♛ ONEAM PLAYER CONTRIBUTIONS</div>
+
+  <h2>PLAYER <span>CONFIG</span></h2>
+
+  <p class="intro">
+    Partage tes réglages. Fais découvrir ton style de jeu.
+  </p>
+
+  <div class="config-panel">
+    <form id="codeForm">
+
+      <div class="config-heading">
+        <span>01</span>
+        <h3>IDENTITÉ JOUEUR</h3>
+      </div>
+
+      <label for="pseudo">Pseudonyme</label>
+      <input id="pseudo" type="text" maxlength="40"
+        placeholder="Ton pseudo ONEAM" required>
+
+      <label for="language">Serveur</label>
+      <select id="language" required>
+        <option value="">Choisir ton serveur</option>
+        <option>Europe</option>
+        <option>Inde</option>
+        <option>Brésil</option>
+        <option>Moyen-Orient</option>
+        <option>Afrique</option>
+        <option>Asie</option>
+        <option>Autre</option>
+      </select>
+
+      <div class="config-heading">
+        <span>02</span>
+        <h3>SENSIBILITÉ</h3>
+      </div>
+
+      <div class="config-grid">
+        <div>
+          <label for="general">Général</label>
+          <input id="general" type="number" min="0" max="200"
+            placeholder="190" required>
+        </div>
+
+        <div>
+          <label for="red-dot">Point rouge</label>
+          <input id="red-dot" type="number" min="0" max="200"
+            placeholder="185" required>
+        </div>
+
+        <div>
+          <label for="scope-2x">Lunette 2x</label>
+          <input id="scope-2x" type="number" min="0" max="200"
+            placeholder="180" required>
+        </div>
+
+        <div>
+          <label for="scope-4x">Lunette 4x</label>
+          <input id="scope-4x" type="number" min="0" max="200"
+            placeholder="170" required>
+        </div>
+
+        <div>
+          <label for="sniper">Sniper</label>
+          <input id="sniper" type="number" min="0" max="200"
+            placeholder="100" required>
+        </div>
+
+        <div>
+          <label for="free-look">Vue libre</label>
+          <input id="free-look" type="number" min="0" max="200"
+            placeholder="150" required>
+        </div>
+      </div>
+
+      <div class="config-heading">
+        <span>03</span>
+        <h3>APPAREIL</h3>
+      </div>
+
+      <label for="phone">Modèle du téléphone</label>
+      <input id="phone" type="text" maxlength="80"
+        placeholder="Ex : iPhone 13">
+
+      <label for="dpi">DPI <span class="optional">(facultatif)</span></label>
+      <input id="dpi" type="number" min="1" max="2000"
+        placeholder="Ex : 400">
+
+      <div class="config-heading">
+        <span>04</span>
+        <h3>CODE HUD</h3>
+      </div>
+
+      <label for="source">Code HUD</label>
+      <textarea id="source" maxlength="20000"
+        placeholder="Colle ton code HUD ici..." required></textarea>
+
+      <label for="fingers">Nombre de doigts</label>
+      <select id="fingers" required>
+        <option value="">Choisir</option>
+        <option>2 doigts</option>
+        <option>3 doigts</option>
+        <option>4 doigts</option>
+        <option>5 doigts</option>
+        <option>6 doigts</option>
+      </select>
+
+      <label for="control-precision">Précision dans le contrôle</label>
+      <select id="control-precision" required>
+        <option value="">Choisir</option>
+        <option>Plein contrôle</option>
+        <option>Précis sur la portée</option>
+        <option>Par défaut</option>
+      </select>
+
+      <label for="description">Nom de ta configuration</label>
+      <input id="description" type="text" maxlength="150"
+        placeholder="Ex : Ma configuration principale" required>
+
+      <p class="notice">
+        Partage uniquement tes propres réglages.
+        Ne communique jamais ton mot de passe ni tes informations personnelles.
+      </p>
+
+      <button class="button config-publish" type="submit" disabled>
+        ♛ PUBLIER MA CONFIGURATION
+      </button>
+
+      <p class="config-footer">
+        ONEAM FREEFR ID · MORE THAN A GAME
+      </p>
+
+    </form>
+  </div>
+</section>
+
 
   <section id="communaute">
     <h2>Bibliothèque communautaire</h2>
