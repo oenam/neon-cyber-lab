@@ -610,7 +610,7 @@ const { data: profile, error: profileError } = await supabaseClient
   .single();
 
 if (profileError) {
-  showMemberMessage('Profil introuvable.');
+  showMemberMessage('Connexion réussie, mais pseudonyme introuvable.');
   return;
 }
 
@@ -618,12 +618,8 @@ profileUsername.textContent = profile.username;
 profileCreated.textContent = new Date(profile.created_at).toLocaleDateString('fr-FR');
 
 profileSection.hidden = false;
-if (profileError) {
-  showMemberMessage('Connexion réussie, mais pseudonyme introuvable.');
-  return;
-}
 
-showMemberMessage(`Bienvenue sur ONEAM, ${profile.username || 'Pseudo non trouvé'} !`);
+showMemberMessage(`Bienvenue sur ONEAM, ${profile.username || 'Joueur'} !`);
 });
 logoutButton.addEventListener('click', async () => {
   const { error } = await supabaseClient.auth.signOut();
